@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full-Stack Dev | Customer Support · Reed @Aqvdrt</title>
+    <style>
+        /* --- Global Styles --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            line-height: 1.7;
+            color: #1a1a1a;
+            background: #fafafa;
+        }
+        h1, h2, h3 {
+            color: #0a2540;
+        }
+        h1 {
+            font-size: 2em;
+            border-bottom: 3px solid #0070ba;
+            padding-bottom: 10px;
+        }
+        /* --- Top bar: language switch + clock --- */
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+            font-size: 0.95em;
+            color: #555;
+        }
+        .top-bar .lang-switch a {
+            color: #0070ba;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .top-bar .lang-switch a:hover {
+            background: #e8f4fd;
+            text-decoration: underline;
+        }
+        .top-bar .lang-switch .sep {
+            color: #ccc;
+            margin: 0 5px;
+        }
+        .sub-headline {
+            font-size: 1.1em;
+            margin-top: -5px;
+        }
+        .sub-headline .clock {
+            display: inline-block;
+            margin-left: 0.8em;
+            font-family: 'Courier New', monospace;
+            background: #eef2f5;
+            padding: 4px 9px;
+            border-radius: 20px;
+            font-size: 0.95em;
+            font-weight: bold;
+            color: #1a1a1a;
+            letter-spacing: 0.5px;
+        }
+        .section {
+            background: white;
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .section h2 {
+            margin-top: 0;
+            border-left: 5px solid #0070ba;
+            padding-left: 15px;
+        }
+        .tech-tag {
+            display: inline-block;
+            background: #eef4f8;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 4px 4px 4px 0;
+        }
+        .project-card {
+            background: #f7f9fc;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #0070ba;
+        }
+        .project-card a {
+            color: #0070ba;
+            text-decoration: none;
+        }
+        .project-card a:hover {
+            text-decoration: underline;
+        }
+        .paypal-box {
+            background: #e8f4fd;
+            border: 1px solid #b3d4e9;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .paypal-box .paypal-link {
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        /* --- Contact styles --- */
+        .contact-item {
+            display: inline-block;
+            margin-right: 25px;
+            margin-bottom: 8px;
+        }
+        /* --- Payment methods (QR codes) --- */
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        .payment-item {
+            text-align: center;
+            background: #f7f9fc;
+            padding: 15px 20px 10px 20px;
+            border-radius: 10px;
+            min-width: 120px;
+        }
+        .payment-item img {
+            width: 260px;
+            height: 260px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: white;
+            padding: 5px;
+            border: 1px solid #e0e0e0;
+        }
+        .payment-item .label {
+            display: block;
+            margin-top: 8px;
+            font-weight: 500;
+            font-size: 0.95em;
+            color: #333;
+        }
+        .payment-item .note {
+            font-size: 0.8em;
+            color: #777;
+            margin-top: 3px;
+        }
+        .qr-placeholder {
+            width: 120px;
+            height: 120px;
+            background: #e9ecef;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 0.85em;
+            border: 1px dashed #bbb;
+            margin: 0 auto;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 30px;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+        /* Responsive */
+        @media (max-width: 600px) {
+            .payment-methods { gap: 15px; }
+            .payment-item img { width: 180px; height: 180px; }
+            .qr-placeholder { width: 180px; height: 180px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================================ -->
+    <!-- Top bar: language switch + Beijing time -->
+    <!-- ============================================================ -->
+    <div class="top-bar">
+        <div class="lang-switch">
+            <a href="index.html">中文</a>
+            <span class="sep">|</span>
+            <a href="index-en.html" target="_self">English</a>
+        </div>
+        
+    </div>
+
+    <h1>👋 Hi, I'm Reed</h1>
+    <div class="sub-headline">📍 Guangzhou, China <div class="clock">⌚(UTC+8)<span id="beijingClock">Loading...</span></div></div>
+
+    <!-- About Me -->
+    <div class="section">
+        <h2>📌 About Me</h2>
+        <p>Currently working as a technical support and customer service representative at a foreign company. I have years of full-stack front-end development experience and international team work experience. I am passionate about solving practical problems and familiar with AI applications. My native language is Chinese, I am fluent in English (IELTS 7), and I can communicate in Cantonese for daily conversations. Based in Guangzhou (UTC+8), I am flexible to work with domestic and international projects.</p>
+        <p><strong>Core Tech Stack:</strong>
+            <span class="tech-tag">TypeScript</span>
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">SASS</span>
+            <span class="tech-tag">React.js</span>
+            <span class="tech-tag">Vue.js</span>
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">Vite</span>
+        </p>
+    </div>
+
+    <!-- ========== Professional Services ========== -->
+    <div class="section">
+        <h2>🛠️ Professional Services</h2>
+
+        <!-- Service 1: Full-stack development -->
+        <h3>💻 Full-Stack Web Development</h3>
+        <p>From prototype to deployment, providing high-quality web/app development.</p>
+        <ul>
+            <li><strong>Front-end:</strong> Responsive layouts, interactive components, performance optimization (React/Vue).</li>
+            <li><strong>Back-end:</strong> RESTful API design and implementation with Node.js + MySQL.</li>
+            <li><strong>Technical consulting:</strong> Technology selection, code review, project architecture advice.</li>
+            <li><strong>Bilingual support:</strong> Available for technical documentation and client communication in Chinese and English.</li>
+        </ul>
+        <p><strong>💡 Collaboration model:</strong> Project-based pricing or hourly rate; specific requirements can be discussed.</p>
+        <hr style="margin: 20px 0; border-color: #eee;">
+
+        <!-- Service 2: Tutoring -->
+        <h3>📚 Tutoring</h3>
+        <p>Providing <strong>Math and English</strong> tutoring for primary and junior high school students, as well as <strong>adult English speaking</strong> practice.</p>
+        <ul>
+            <li><strong>Teaching style:</strong> Patient and attentive, good at adjusting pace according to the student's level, focusing on consolidating basics and stimulating interest.</li>
+            <li><strong>Language advantage:</strong> IELTS 7, offering bilingual teaching in Chinese and English to improve practical communication skills.</li>
+            <li><strong>Teaching format:</strong> Online (Tencent Meeting/Teams/Zoom) or in-person in Guangzhou (negotiable).</li>
+        </ul>
+        <hr style="margin: 20px 0; border-color: #eee;">
+
+        <!-- Service 3: Tour Guide -->
+        <h3>🚗 China Travel · Personal Tour Guide</h3>
+        <p>Providing <strong>personalized tour guide services</strong> for foreign friends visiting China (especially Guangzhou and the Pearl River Delta area).</p>
+        <ul>
+            <li><strong>Personal traits:</strong> Calm, helpful, good communication skills, offering authentic local experiences.</li>
+            <li><strong>Mobility advantage:</strong> With <strong>5 years of driving experience</strong>, I can assist with self-drive tours or act as a dedicated driver for safe and comfortable transfers.</li>
+            <li><strong>Language support:</strong> Fluent in English, Chinese, and Cantonese, ensuring smooth communication and in-depth explanation of local culture and customs.</li>
+            <li><strong>Service scope:</strong> Guangzhou city tours, surrounding natural landscapes, food exploration, itinerary planning, etc., customizable upon request.</li>
+        </ul>
+    </div>
+
+    <!-- Project Cases -->
+    <div class="section">
+        <h2>📂 Project Cases</h2>
+        <div class="project-card">
+            <h3 style="margin-top:0;">🍏 mac-rw-ntfs-bash (Free & Open Source)</h3>
+            <p>A free script that enables MacBook users to read and write NTFS-formatted hard drives directly on macOS, overcoming the system's native read-only limitation. It has received positive feedback across several domestic platforms.</p>
+            <p><strong>Technical implementation:</strong> Shell Script · osxfuse · Automated mounting</p>
+            <p>🔗 <a href="https://github.com/Aqvdrt/mac-rw-ntfs-bash" target="_blank">View GitHub Repository</a></p>
+            <!-- Seamlessly integrate PayPal support here -->
+            <div class="paypal-box" style="margin-top:10px;">
+                <span>💚 <strong>This tool is completely free</strong>, but if it has helped you, feel free to support my open-source work via PayPal 👇</span>
+                <span class="paypal-link"><a href="https://paypal.me/readdan" target="_blank">❤️ Buy me a coffee</a></span>
+            </div>
+        </div>
+        <!-- Add more project cases here if needed -->
+        <p style="color:#555; font-size:0.95em;">For more projects or portfolio, visit my <a href="https://github.com/Aqvdrt" target="_blank">GitHub/Aqvdrt</a>.</p>
+    </div>
+
+    <!-- ========== Contact (separate section) ========== -->
+    <div class="section">
+        <h2>📬 Contact</h2>
+        <p><strong>📧 Email:</strong> <a href="mailto:aqvd435706956@foxmail.com">aqvd435706956@foxmail.com</a></p>
+        <p><strong>📕 Xiaohongshu:</strong> <a href="https://xhslink.com/m/7W63S91FI1k" target="_blank">@aqvdrt</a></p>
+        <p><strong>👬 GitHub:</strong> <a href="https://github.com/Aqvdrt" target="_blank">github.com/Aqvdrt</a></p>
+        <p><strong>💬 WeChat:</strong> (For collaboration, please contact via email or Xiaohongshu to get it, to facilitate initial communication.)</p>
+        <p style="font-size:0.95em; color:#555; margin-top:10px;">📌 <strong>Note:</strong> When contacting for the first time, please briefly describe your needs (e.g., development, tutoring, or tour guide) and I will reply as soon as possible.</p>
+    </div>
+
+    <!-- ========== Payment Methods (separate section with QR codes) ========== -->
+    <div class="section">
+        <h2>💳 Payment Methods</h2>
+        <p style="margin-bottom:5px;"><strong>International Payment (Recommended):</strong></p>
+        <div class="paypal-box" style="margin-top:5px; background:#e8f4fd;">
+            <span>🔹 <strong>PayPal</strong> — Safe and convenient, supports credit/debit cards</span>
+            <span class="paypal-link"><a href="https://paypal.me/readdan" target="_blank">paypal.me/readdan</a></span>
+        </div>
+        <!-- QR code display area -->
+        <div class="payment-methods">
+
+            <!-- PayPal QR -->
+            <div class="payment-item">
+                <img src="./qr_paypal.jpg" alt="PayPal QR code" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="label">🌐 PayPal (International)</span>
+                <span class="note">Please include service name</span>
+            </div>
+
+        </div>
+
+        <p style="margin: 20px 0 8px 0;"><strong>China Payments (WeChat / Alipay):</strong></p>
+        <p style="font-size:0.9em; color:#555; margin-top:-5px;">For domestic clients, scan the QR codes below to pay (please note the project or service name).</p>
+
+        <!-- QR code display area -->
+        <div class="payment-methods">
+            <!-- WeChat Pay QR -->
+            <div class="payment-item">
+                <!-- Replace src="..." with your own WeChat Pay QR code image path -->
+                <img src="./qr_wechat.png" alt="WeChat Pay QR code" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="qr-placeholder" style="display:none;">WeChat Pay</div>
+                <span class="label">💚 WeChat Pay</span>
+                <span class="note">Please include service name</span>
+            </div>
+
+            <!-- Alipay QR -->
+            <div class="payment-item">
+                <!-- Replace src="..." with your own Alipay QR code image path -->
+                <img src="./qr_alipay.jpg" alt="Alipay QR code" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="qr-placeholder" style="display:none;">Alipay</div>
+                <span class="label">💙 Alipay</span>
+                <span class="note">Please include service name</span>
+            </div>
+
+        </div>
+
+        <p style="font-size:0.85em; color:#888; margin-top:15px; text-align:center;">
+            <strong>Tip:</strong> Please confirm the amount and service details with me via email before payment to avoid any errors.
+        </p>
+    </div>
+
+    <!-- ========== Footer ========== -->
+    <div class="footer-note">
+        <p>© 1998-2026 Reed @Aqvdrt · Full-Stack Dev · Customer Support · Tutoring · Tour Guide · Based on real projects and skills</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- JavaScript: real-time Beijing clock update -->
+    <!-- ============================================================ -->
+    <script>
+        function updateBeijingClock() {
+            const now = new Date();
+            // Use toLocaleString to force Beijing time (UTC+8)
+            const timeStr = now.toLocaleString('zh-CN', {
+                timeZone: 'Asia/Shanghai',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
+            document.getElementById('beijingClock').textContent = timeStr;
+        }
+
+        // Execute once immediately to avoid "Loading..."
+        updateBeijingClock();
+        // Update every second (accurate to the second)
+        setInterval(updateBeijingClock, 1000);
+    </script>
+
+</body>
+</html>
