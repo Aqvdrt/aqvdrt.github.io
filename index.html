@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>全栈开发|客户支持 · Reed@Aqvdrt</title>
+    <title>Reed · 全栈开发 · 技术咨询</title>
     <style>
         /* --- 全局样式 --- */
         body {
@@ -22,8 +22,8 @@
             font-size: 2em;
             border-bottom: 3px solid #0070ba;
             padding-bottom: 10px;
+            margin-bottom: 5px;
         }
-        /* --- 顶部信息栏：语言切换 + 时钟 --- */
         .top-bar {
             display: flex;
             flex-wrap: wrap;
@@ -52,6 +52,7 @@
         .sub-headline {
             font-size: 1.1em;
             margin-top: -5px;
+            color: #444;
         }
         .sub-headline .clock {
             display: inline-block;
@@ -114,13 +115,6 @@
             font-weight: bold;
             font-size: 1.1em;
         }
-        /* --- 联系方式样式 --- */
-        .contact-item {
-            display: inline-block;
-            margin-right: 25px;
-            margin-bottom: 8px;
-        }
-        /* --- 支付方式样式（二维码展示） --- */
         .payment-methods {
             display: flex;
             flex-wrap: wrap;
@@ -177,173 +171,237 @@
             border-top: 1px solid #ddd;
             padding-top: 20px;
         }
-        /* 响应式 */
+        /* 报价表格 */
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        .price-table th {
+            background: #eef4f8;
+            text-align: left;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+        }
+        .price-table td {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+        }
+        .price-table tr:hover {
+            background: #f7f9fc;
+        }
+        /* 合作流程 */
+        .step-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: space-between;
+            margin: 15px 0;
+        }
+        .step-item {
+            flex: 1;
+            min-width: 120px;
+            background: #f7f9fc;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+        .step-item .step-num {
+            display: block;
+            font-size: 1.8em;
+            color: #0070ba;
+            font-weight: bold;
+        }
+        .step-item .step-desc {
+            font-size: 0.9em;
+            font-weight: normal;
+            color: #555;
+            margin-top: 4px;
+        }
         @media (max-width: 600px) {
             .payment-methods { gap: 15px; }
             .payment-item img { width: 180px; height: 180px; }
             .qr-placeholder { width: 180px; height: 180px; }
+            .step-list { flex-direction: column; }
         }
     </style>
 </head>
 <body>
-    <!-- ============================================================ -->
-    <!-- 顶部栏：语言切换 + 北京时间 -->
-    <!-- ============================================================ -->
+
+    <!-- ===== 顶部栏 ===== -->
     <div class="top-bar">
         <div class="lang-switch">
             <a href="index.html">中文</a>
             <span class="sep">|</span>
             <a href="index-en.html" target="_self">English</a>
         </div>
-        
     </div>
 
-    <h1>👋 你好，我是 Reed</h1>
-    <div class="sub-headline">📍 中国 · 广州 <div class="clock">⌚(UTC+8)<span id="beijingClock">加载中...</span></div></div>
+    <h1>Reed · 全栈开发 &amp; 技术咨询</h1>
+    <div class="sub-headline">📍 中国 · 广州 ｜ 可承接国内外项目 <span class="clock">⌚ <span id="beijingClock">加载中...</span></span></div>
 
-    <!-- 关于我 -->
+    <!-- ===== 关于 ===== -->
     <div class="section">
         <h2>📌 关于我</h2>
-        <p>目前在一家外企担任技术支持及客服，拥有多年全栈前端开发经验和国际团队工作经验，热衷于解决实际问题，熟悉ai应用。母语为中文，英语流利（雅思7分），粤语日常交流无障碍。现居广州（UTC+8），可灵活对接国内外项目。</p>
-        <p><strong>核心技术栈：</strong>
+        <p>拥有多年全栈前端开发及国际团队协作经验，目前同时提供技术咨询与开发服务。母语为中文，英语流利（雅思7分），粤语无障碍交流。现居广州（UTC+8）。</p>
+        <p><strong>技术栈：</strong>
             <span class="tech-tag">TypeScript</span>
-            <span class="tech-tag">HTML5</span>
-            <span class="tech-tag">SASS</span>
             <span class="tech-tag">React.js</span>
             <span class="tech-tag">Vue.js</span>
             <span class="tech-tag">Node.js</span>
             <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">SASS</span>
             <span class="tech-tag">Vite</span>
         </p>
     </div>
 
-    <!-- ========== 专业服务 ========== -->
+    <!-- ===== 服务报价 ===== -->
     <div class="section">
-        <h2>🛠️ 专业服务</h2>
+        <h2>🛠️ 服务项目与报价</h2>
 
-        <!-- 服务1：全栈开发 -->
         <h3>💻 全栈Web开发</h3>
-        <p>从原型到部署，提供高质量的网页/应用开发。</p>
-        <ul>
-            <li><strong>前端开发：</strong> 响应式布局、交互组件、性能优化（React/Vue）。</li>
-            <li><strong>后端开发：</strong> Node.js + MySQL 的 RESTful API 设计与实现。</li>
-            <li><strong>技术咨询：</strong> 技术选型、代码审查、项目架构建议。</li>
-            <li><strong>双语支持：</strong> 可提供中英文技术文档撰写和客户沟通。</li>
-        </ul>
-        <p><strong>💡 合作模式：</strong> 按项目报价 或 按小时计费，具体需求可沟通协商。</p>
-        <hr style="margin: 20px 0; border-color: #eee;">
+        <table class="price-table">
+            <thead>
+                <tr><th>服务内容</th><th>计费方式</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>前端开发（React/Vue）</td><td>按项目 / 按小时</td><td>响应式、组件开发、性能优化</td></tr>
+                <tr><td>后端开发（Node.js + MySQL）</td><td>按项目 / 按小时</td><td>RESTful API 设计与实现</td></tr>
+                <tr><td>技术咨询 / 代码审查</td><td>按小时</td><td>技术选型、架构建议、代码质量评估</td></tr>
+                <tr><td>中英文技术文档撰写</td><td>按项目</td><td>API文档、用户手册、技术博客</td></tr>
+            </tbody>
+        </table>
+        <p style="font-size:0.95em; color:#555;">💡 具体报价根据项目复杂度协商确定。</p>
 
-        <!-- 服务2：家教 -->
+        <hr style="margin: 25px 0; border-color: #eee;">
+
         <h3>📚 家教辅导</h3>
-        <p>为小学及初中生提供 <strong>数学、英语</strong> 辅导，以及 <strong>成人英语口语</strong> 陪练。</p>
-        <ul>
-            <li><strong>教学特点：</strong> 耐心细致，善于根据学生水平调整节奏，注重基础巩固与兴趣激发。</li>
-            <li><strong>语言优势：</strong> 雅思7分，可提供中英双语教学，帮助提升实际交流能力。</li>
-            <li><strong>授课形式：</strong> 线上（腾讯会议/Teams/Zoom）或 广州本地线下授课（可协商）。</li>
-        </ul>
-        <hr style="margin: 20px 0; border-color: #eee;">
+        <table class="price-table">
+            <thead>
+                <tr><th>辅导科目</th><th>适用对象</th><th>授课形式</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>数学、英语</td><td>小学、初中</td><td>线上（腾讯会议/Teams/Zoom）或广州线下</td></tr>
+                <tr><td>成人英语口语</td><td>成人</td><td>线上或广州线下</td></tr>
+            </tbody>
+        </table>
+        <p style="font-size:0.95em; color:#555;">💡 课时费根据学生水平和授课形式协商确定。</p>
 
-        <!-- 服务3：旅游向导 -->
+        <hr style="margin: 25px 0; border-color: #eee;">
+
         <h3>🚗 中国旅游 · 个人向导</h3>
-        <p>为来中国（尤其广州及珠三角周边）旅游的外国朋友提供 <strong>个性化向导服务</strong>。</p>
-        <ul>
-            <li><strong>个人特质：</strong> 性格沉稳、乐于助人，善于沟通，能提供地道本地体验。</li>
-            <li><strong>出行优势：</strong> 拥有 <strong>5年驾龄</strong>，可协助自驾游或作为专属司机提供安全舒适的接送服务。</li>
-            <li><strong>语言支持：</strong> 流利英语、中文及粤语，全程无障碍沟通，深入讲解本地文化与风土人情。</li>
-            <li><strong>服务范围：</strong> 广州城市导览、周边自然景观、美食探店、行程规划等，可按需定制。</li>
-        </ul>
+        <table class="price-table">
+            <thead>
+                <tr><th>服务范围</th><th>服务特色</th><th>语言支持</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>广州及珠三角城市导览</td><td>5年驾龄 · 可协助自驾</td><td>英语 · 中文 · 粤语</td></tr>
+                <tr><td>自然景观 · 美食探店 · 行程规划</td><td>深度本地体验</td><td>全程无障碍沟通</td></tr>
+            </tbody>
+        </table>
+        <p style="font-size:0.95em; color:#555;">💡 服务费用根据天数、行程定制协商确定。</p>
     </div>
 
-    <!-- 项目案例 -->
+    <!-- ===== 合作流程 ===== -->
+    <div class="section">
+        <h2>📋 合作流程</h2>
+        <div class="step-list">
+            <div class="step-item">
+                <span class="step-num">1</span>
+                需求沟通
+                <div class="step-desc">明确需求、范围、交付标准</div>
+            </div>
+            <div class="step-item">
+                <span class="step-num">2</span>
+                报价确认
+                <div class="step-desc">根据需求出具报价单</div>
+            </div>
+            <div class="step-item">
+                <span class="step-num">3</span>
+                签约支付
+                <div class="step-desc">确认合作并支付定金</div>
+            </div>
+            <div class="step-item">
+                <span class="step-num">4</span>
+                开发交付
+                <div class="step-desc">按计划开发并交付成果</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 项目案例 ===== -->
     <div class="section">
         <h2>📂 项目案例</h2>
         <div class="project-card">
-            <h3 style="margin-top:0;">🍏 mac-rw-ntfs-bash (免费开源)</h3>
-            <p>一款让MacBook用户直接在macOS上读写NTFS格式硬盘的免费脚本，解决了系统原生对NTFS只读的限制。在国内各大平台获得不少积极反馈。</p>
+            <h3 style="margin-top:0;">mac-rw-ntfs-bash</h3>
+            <p>让 MacBook 用户直接在 macOS 上读写 NTFS 格式硬盘的脚本工具，解决了系统原生对 NTFS 只读的限制，在国内技术社区获得广泛使用和好评。</p>
             <p><strong>技术实现：</strong> Shell Script · osxfuse · 自动化挂载</p>
-            <p>🔗 <a href="https://github.com/Aqvdrt/mac-rw-ntfs-bash" target="_blank">查看GitHub项目仓库</a></p>
-            <!-- 重点：在这里自然融入PayPal支持 -->
-            <div class="paypal-box" style="margin-top:10px;">
-                <span>💚 <strong>本工具完全免费</strong>，但如果它帮到了您，欢迎通过 PayPal 支持我的开源工作 👇</span>
-                <span class="paypal-link"><a href="https://paypal.me/readdan" target="_blank">❤️ 请我喝杯咖啡</a></span>
-            </div>
+            <p>🔗 <a href="https://github.com/Aqvdrt/mac-rw-ntfs-bash" target="_blank">查看 GitHub 仓库</a></p>
         </div>
-        <!-- 如果有更多案例，可以在这里继续添加 -->
-        <p style="color:#555; font-size:0.95em;">更多项目或作品集，可访问我的 <a href="https://github.com/Aqvdrt" target="_blank">GitHub/Aqvdrt</a> 查看。</p>
+        <p style="color:#555; font-size:0.95em;">更多项目可访问我的 <a href="https://github.com/Aqvdrt" target="_blank">GitHub</a> 查看。</p>
     </div>
 
-    <!-- ========== 联系方式（独立板块） ========== -->
+    <!-- ===== 联系方式 ===== -->
     <div class="section">
         <h2>📬 联系方式</h2>
         <p><strong>📧 邮箱：</strong> <a href="mailto:aqvd435706956@foxmail.com">aqvd435706956@foxmail.com</a></p>
         <p><strong>📕 小红书：</strong> <a href="https://xhslink.com/m/7W63S91FI1k" target="_blank">@aqvdrt</a></p>
         <p><strong>👬 GitHub：</strong> <a href="https://github.com/Aqvdrt" target="_blank">github.com/Aqvdrt</a></p>
-        <p><strong>💬 微信：</strong> （合作请通过邮箱或小红书联系获取，便于初步沟通）</p>
-        <p style="font-size:0.95em; color:#555; margin-top:10px;">📌 <strong>温馨提示：</strong> 首次联系时，请简单说明您的需求（如开发、家教或向导），我会尽快回复。</p>
+        <p><strong>💬 微信：</strong> 合作请通过邮箱或小红书联系获取</p>
+        <p style="font-size:0.95em; color:#555; margin-top:10px;">📌 首次联系时请简要说明需求，我会在 24 小时内回复。</p>
     </div>
 
-    <!-- ========== 支付方式（独立板块，含二维码） ========== -->
+    <!-- ===== 支付方式 ===== -->
     <div class="section">
         <h2>💳 支付方式</h2>
-        <p style="margin-bottom:5px;"><strong>国际支付（推荐）：</strong></p>
+        <p style="margin-bottom:5px;"><strong>国际支付：</strong></p>
         <div class="paypal-box" style="margin-top:5px; background:#e8f4fd;">
-            <span>🔹 <strong>PayPal</strong> — 安全便捷，支持信用卡/借记卡</span>
+            <span>🔹 <strong>PayPal</strong> — 支持信用卡 / 借记卡</span>
             <span class="paypal-link"><a href="https://paypal.me/readdan" target="_blank">paypal.me/readdan</a></span>
         </div>
-        <!-- 二维码展示区域 -->
-        <div class="payment-methods">
 
-            <!-- PayPal二维码 -->
+        <div class="payment-methods">
             <div class="payment-item">
                 <img src="./qr_paypal.jpg" alt="PayPal收款码" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                <span class="label">🌐 PayPal (国际支付)</span>
-                <span class="note">请备注服务名称</span>
+                <div class="qr-placeholder" style="display:none;">PayPal收款码</div>
+                <span class="label">🌐 PayPal</span>
+                <span class="note">国际支付</span>
             </div>
-
         </div>
 
-        <p style="margin: 20px 0 8px 0;"><strong>中国支付（微信 / 支付宝）：</strong></p>
-        <p style="font-size:0.9em; color:#555; margin-top:-5px;">适用于国内合作客户，扫描下方二维码即可支付（请备注项目或服务名称）。</p>
+        <p style="margin: 25px 0 8px 0;"><strong>国内支付：</strong></p>
+        <p style="font-size:0.9em; color:#555; margin-top:-5px;">适用于国内客户。</p>
 
-        <!-- 二维码展示区域 -->
         <div class="payment-methods">
-            <!-- 微信收款码 -->
             <div class="payment-item">
-                <!-- 将 src="..." 替换为你自己的微信收款码图片路径 -->
                 <img src="./qr_wechat.png" alt="微信收款码" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                 <div class="qr-placeholder" style="display:none;">微信收款码</div>
                 <span class="label">💚 微信支付</span>
                 <span class="note">请备注服务名称</span>
             </div>
-
-            <!-- 支付宝收款码 -->
             <div class="payment-item">
-                <!-- 将 src="..." 替换为你自己的支付宝收款码图片路径 -->
                 <img src="./qr_alipay.jpg" alt="支付宝收款码" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                 <div class="qr-placeholder" style="display:none;">支付宝收款码</div>
                 <span class="label">💙 支付宝</span>
                 <span class="note">请备注服务名称</span>
             </div>
-
         </div>
 
         <p style="font-size:0.85em; color:#888; margin-top:15px; text-align:center;">
-            <strong>温馨提示：</strong> 支付前可通过邮箱与我确认金额及服务内容，避免误付。
+            ⚠️ 支付前请通过邮箱确认金额与服务内容。
         </p>
     </div>
 
-    <!-- ========== 页脚 ========== -->
+    <!-- ===== 页脚 ===== -->
     <div class="footer-note">
-        <p>© 1998-2026 Reed @Aqvdrt · 全栈开发 · 客户支持 · 家教 · 旅游向导 · 基于真实项目与技能展示</p>
+        <p>© 2026 Reed · 全栈开发 · 技术咨询 · 家教 · 旅游向导</p>
     </div>
 
-    <!-- ============================================================ -->
-    <!-- JavaScript：北京时间实时更新 -->
-    <!-- ============================================================ -->
     <script>
         function updateBeijingClock() {
             const now = new Date();
-            // 使用 toLocaleString 强制输出北京时间 (UTC+8)
             const timeStr = now.toLocaleString('zh-CN', {
                 timeZone: 'Asia/Shanghai',
                 year: 'numeric',
@@ -356,10 +414,7 @@
             });
             document.getElementById('beijingClock').textContent = timeStr;
         }
-
-        // 立即执行一次，避免初始“加载中...”
         updateBeijingClock();
-        // 每秒更新一次（精确到秒）
         setInterval(updateBeijingClock, 1000);
     </script>
 
