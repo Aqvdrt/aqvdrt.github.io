@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Full-Stack Dev | Customer Support · Reed @Aqvdrt</title>
+    <title>Reed · Full-Stack Dev · Tech Consulting</title>
     <style>
         /* --- Global Styles --- */
         body {
@@ -22,8 +22,8 @@
             font-size: 2em;
             border-bottom: 3px solid #0070ba;
             padding-bottom: 10px;
+            margin-bottom: 5px;
         }
-        /* --- Top bar: language switch + clock --- */
         .top-bar {
             display: flex;
             flex-wrap: wrap;
@@ -52,6 +52,7 @@
         .sub-headline {
             font-size: 1.1em;
             margin-top: -5px;
+            color: #444;
         }
         .sub-headline .clock {
             display: inline-block;
@@ -114,13 +115,6 @@
             font-weight: bold;
             font-size: 1.1em;
         }
-        /* --- Contact styles --- */
-        .contact-item {
-            display: inline-block;
-            margin-right: 25px;
-            margin-bottom: 8px;
-        }
-        /* --- Payment methods (QR codes) --- */
         .payment-methods {
             display: flex;
             flex-wrap: wrap;
@@ -177,174 +171,236 @@
             border-top: 1px solid #ddd;
             padding-top: 20px;
         }
-        /* Responsive */
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        .price-table th {
+            background: #eef4f8;
+            text-align: left;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+        }
+        .price-table td {
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+        }
+        .price-table tr:hover {
+            background: #f7f9fc;
+        }
+        .step-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: space-between;
+            margin: 15px 0;
+        }
+        .step-item {
+            flex: 1;
+            min-width: 120px;
+            background: #f7f9fc;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+        .step-item .step-num {
+            display: block;
+            font-size: 1.8em;
+            color: #0070ba;
+            font-weight: bold;
+        }
+        .step-item .step-desc {
+            font-size: 0.9em;
+            font-weight: normal;
+            color: #555;
+            margin-top: 4px;
+        }
         @media (max-width: 600px) {
             .payment-methods { gap: 15px; }
             .payment-item img { width: 180px; height: 180px; }
             .qr-placeholder { width: 180px; height: 180px; }
+            .step-list { flex-direction: column; }
         }
     </style>
 </head>
 <body>
-    <!-- ============================================================ -->
-    <!-- Top bar: language switch + Beijing time -->
-    <!-- ============================================================ -->
+
+    <!-- ===== Top Bar ===== -->
     <div class="top-bar">
         <div class="lang-switch">
-            <a href="index.html">中文</a>
+            <a href="index.html" target="_self">中文</a>
             <span class="sep">|</span>
-            <a href="index-en.html" target="_self">English</a>
+            <a href="index-en.html">English</a>
         </div>
-        
     </div>
 
-    <h1>👋 Hi, I'm Reed</h1>
-    <div class="sub-headline">📍 Guangzhou, China <div class="clock">⌚(UTC+8)<span id="beijingClock">Loading...</span></div></div>
+    <h1>Reed · Full-Stack Dev &amp; Tech Consulting</h1>
+    <div class="sub-headline">📍 Guangzhou, China ｜ Available for global projects <span class="clock">⌚ <span id="beijingClock">Loading...</span></span></div>
 
-    <!-- About Me -->
+    <!-- ===== About ===== -->
     <div class="section">
         <h2>📌 About Me</h2>
-        <p>Currently working as a technical support and customer service representative at a foreign company. I have years of full-stack front-end development experience and international team work experience. I am passionate about solving practical problems and familiar with AI applications. My native language is Chinese, I am fluent in English (IELTS 7), and I can communicate in Cantonese for daily conversations. Based in Guangzhou (UTC+8), I am flexible to work with domestic and international projects.</p>
-        <p><strong>Core Tech Stack:</strong>
+        <p>Full-stack frontend developer with years of experience and international team collaboration. Currently offering development and tech consulting services. Native in Chinese, fluent in English (IELTS 7), conversational in Cantonese. Based in Guangzhou (UTC+8).</p>
+        <p><strong>Tech Stack:</strong>
             <span class="tech-tag">TypeScript</span>
-            <span class="tech-tag">HTML5</span>
-            <span class="tech-tag">SASS</span>
             <span class="tech-tag">React.js</span>
             <span class="tech-tag">Vue.js</span>
             <span class="tech-tag">Node.js</span>
             <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">SASS</span>
             <span class="tech-tag">Vite</span>
         </p>
     </div>
 
-    <!-- ========== Professional Services ========== -->
+    <!-- ===== Services & Pricing ===== -->
     <div class="section">
-        <h2>🛠️ Professional Services</h2>
+        <h2>🛠️ Services &amp; Pricing</h2>
 
-        <!-- Service 1: Full-stack development -->
         <h3>💻 Full-Stack Web Development</h3>
-        <p>From prototype to deployment, providing high-quality web/app development.</p>
-        <ul>
-            <li><strong>Front-end:</strong> Responsive layouts, interactive components, performance optimization (React/Vue).</li>
-            <li><strong>Back-end:</strong> RESTful API design and implementation with Node.js + MySQL.</li>
-            <li><strong>Technical consulting:</strong> Technology selection, code review, project architecture advice.</li>
-            <li><strong>Bilingual support:</strong> Available for technical documentation and client communication in Chinese and English.</li>
-        </ul>
-        <p><strong>💡 Collaboration model:</strong> Project-based pricing or hourly rate; specific requirements can be discussed.</p>
-        <hr style="margin: 20px 0; border-color: #eee;">
+        <table class="price-table">
+            <thead>
+                <tr><th>Service</th><th>Billing</th><th>Details</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Frontend Development (React/Vue)</td><td>Project / Hourly</td><td>Responsive UI, components, performance optimization</td></tr>
+                <tr><td>Backend Development (Node.js + MySQL)</td><td>Project / Hourly</td><td>RESTful API design & implementation</td></tr>
+                <tr><td>Tech Consulting / Code Review</td><td>Hourly</td><td>Tech stack selection, architecture, code quality</td></tr>
+                <tr><td>Bilingual Tech Documentation</td><td>Project</td><td>API docs, user manuals, technical blogs</td></tr>
+            </tbody>
+        </table>
+        <p style="font-size:0.95em; color:#555;">💡 Pricing is negotiable based on project complexity.</p>
 
-        <!-- Service 2: Tutoring -->
+        <hr style="margin: 25px 0; border-color: #eee;">
+
         <h3>📚 Tutoring</h3>
-        <p>Providing <strong>Math and English</strong> tutoring for primary and junior high school students, as well as <strong>adult English speaking</strong> practice.</p>
-        <ul>
-            <li><strong>Teaching style:</strong> Patient and attentive, good at adjusting pace according to the student's level, focusing on consolidating basics and stimulating interest.</li>
-            <li><strong>Language advantage:</strong> IELTS 7, offering bilingual teaching in Chinese and English to improve practical communication skills.</li>
-            <li><strong>Teaching format:</strong> Online (Tencent Meeting/Teams/Zoom) or in-person in Guangzhou (negotiable).</li>
-        </ul>
-        <hr style="margin: 20px 0; border-color: #eee;">
+        <table class="price-table">
+            <thead>
+                <tr><th>Subject</th><th>Target</th><th>Format</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Math &amp; English</td><td>Primary &amp; Middle School</td><td>Online (Tencent/Teams/Zoom) or In-person (Guangzhou)</td></tr>
+                <tr><td>Adult Spoken English</td><td>Adults</td><td>Online or In-person (Guangzhou)</td></tr>
+            </tbody>
+        </table>
+        <p style="font-size:0.95em; color:#555;">💡 Rates depend on student level and format — please inquire.</p>
 
-        <!-- Service 3: Tour Guide -->
-        <h3>🚗 China Travel · Personal Tour Guide</h3>
-        <p>Providing <strong>personalized tour guide services</strong> for foreign friends visiting China (especially Guangzhou and the Pearl River Delta area).</p>
-        <ul>
-            <li><strong>Personal traits:</strong> Calm, helpful, good communication skills, offering authentic local experiences.</li>
-            <li><strong>Mobility advantage:</strong> With <strong>5 years of driving experience</strong>, I can assist with self-drive tours or act as a dedicated driver for safe and comfortable transfers.</li>
-            <li><strong>Language support:</strong> Fluent in English, Chinese, and Cantonese, ensuring smooth communication and in-depth explanation of local culture and customs.</li>
-            <li><strong>Service scope:</strong> Guangzhou city tours, surrounding natural landscapes, food exploration, itinerary planning, etc., customizable upon request.</li>
-        </ul>
+        <hr style="margin: 25px 0; border-color: #eee;">
+
+        <h3>🚗 China Travel · Personal Guide</h3>
+        <table class="price-table">
+            <thead>
+                <tr><th>Coverage</th><th>Specialties</th><th>Languages</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Guangzhou &amp; Pearl River Delta</td><td>5-year driving exp. · self-drive assistance</td><td>English · Chinese · Cantonese</td></tr>
+                <tr><td>Nature tours · Food hunting · Itinerary planning</td><td>Authentic local experiences</td><td>Full communication support</td></tr>
+            </tbody>
+        </table>
+        <p style="font-size:0.95em; color:#555;">💡 Fees are customized based on duration and itinerary.</p>
     </div>
 
-    <!-- Project Cases -->
+    <!-- ===== Workflow ===== -->
     <div class="section">
-        <h2>📂 Project Cases</h2>
-        <div class="project-card">
-            <h3 style="margin-top:0;">🍏 mac-rw-ntfs-bash (Free & Open Source)</h3>
-            <p>A free script that enables MacBook users to read and write NTFS-formatted hard drives directly on macOS, overcoming the system's native read-only limitation. It has received positive feedback across several domestic platforms.</p>
-            <p><strong>Technical implementation:</strong> Shell Script · osxfuse · Automated mounting</p>
-            <p>🔗 <a href="https://github.com/Aqvdrt/mac-rw-ntfs-bash" target="_blank">View GitHub Repository</a></p>
-            <!-- Seamlessly integrate PayPal support here -->
-            <div class="paypal-box" style="margin-top:10px;">
-                <span>💚 <strong>This tool is completely free</strong>, but if it has helped you, feel free to support my open-source work via PayPal 👇</span>
-                <span class="paypal-link"><a href="https://paypal.me/readdan" target="_blank">❤️ Buy me a coffee</a></span>
+        <h2>📋 Workflow</h2>
+        <div class="step-list">
+            <div class="step-item">
+                <span class="step-num">1</span>
+                Discovery
+                <div class="step-desc">Define scope, requirements &amp; deliverables</div>
+            </div>
+            <div class="step-item">
+                <span class="step-num">2</span>
+                Quote
+                <div class="step-desc">Receive a detailed quote</div>
+            </div>
+            <div class="step-item">
+                <span class="step-num">3</span>
+                Agreement
+                <div class="step-desc">Sign off &amp; deposit</div>
+            </div>
+            <div class="step-item">
+                <span class="step-num">4</span>
+                Delivery
+                <div class="step-desc">Development &amp; final handover</div>
             </div>
         </div>
-        <!-- Add more project cases here if needed -->
-        <p style="color:#555; font-size:0.95em;">For more projects or portfolio, visit my <a href="https://github.com/Aqvdrt" target="_blank">GitHub/Aqvdrt</a>.</p>
     </div>
 
-    <!-- ========== Contact (separate section) ========== -->
+    <!-- ===== Projects ===== -->
+    <div class="section">
+        <h2>📂 Projects</h2>
+        <div class="project-card">
+            <h3 style="margin-top:0;">mac-rw-ntfs-bash</h3>
+            <p>A script that enables MacBook users to read/write NTFS drives directly on macOS — solving the native read‑only limitation. Widely used and well‑received in the Chinese developer community.</p>
+            <p><strong>Tech:</strong> Shell Script · osxfuse · auto‑mounting</p>
+            <p>🔗 <a href="https://github.com/Aqvdrt/mac-rw-ntfs-bash" target="_blank">View on GitHub</a></p>
+        </div>
+        <p style="color:#555; font-size:0.95em;">More projects on my <a href="https://github.com/Aqvdrt" target="_blank">GitHub</a>.</p>
+    </div>
+
+    <!-- ===== Contact ===== -->
     <div class="section">
         <h2>📬 Contact</h2>
         <p><strong>📧 Email:</strong> <a href="mailto:aqvd435706956@foxmail.com">aqvd435706956@foxmail.com</a></p>
         <p><strong>📕 Xiaohongshu:</strong> <a href="https://xhslink.com/m/7W63S91FI1k" target="_blank">@aqvdrt</a></p>
         <p><strong>👬 GitHub:</strong> <a href="https://github.com/Aqvdrt" target="_blank">github.com/Aqvdrt</a></p>
-        <p><strong>💬 WeChat:</strong> (For collaboration, please contact via email or Xiaohongshu to get it, to facilitate initial communication.)</p>
-        <p style="font-size:0.95em; color:#555; margin-top:10px;">📌 <strong>Note:</strong> When contacting for the first time, please briefly describe your needs (e.g., development, tutoring, or tour guide) and I will reply as soon as possible.</p>
+        <p><strong>💬 WeChat:</strong> Please contact via email or Xiaohongshu to connect.</p>
+        <p style="font-size:0.95em; color:#555; margin-top:10px;">📌 Please briefly describe your needs when reaching out — I'll respond within 24 hours.</p>
     </div>
 
-    <!-- ========== Payment Methods (separate section with QR codes) ========== -->
+    <!-- ===== Payment ===== -->
     <div class="section">
         <h2>💳 Payment Methods</h2>
-        <p style="margin-bottom:5px;"><strong>International Payment (Recommended):</strong></p>
+        <p style="margin-bottom:5px;"><strong>International:</strong></p>
         <div class="paypal-box" style="margin-top:5px; background:#e8f4fd;">
-            <span>🔹 <strong>PayPal</strong> — Safe and convenient, supports credit/debit cards</span>
+            <span>🔹 <strong>PayPal</strong> — Credit / Debit cards accepted</span>
             <span class="paypal-link"><a href="https://paypal.me/readdan" target="_blank">paypal.me/readdan</a></span>
         </div>
-        <!-- QR code display area -->
+
         <div class="payment-methods">
-
-            <!-- PayPal QR -->
             <div class="payment-item">
-                <img src="./qr_paypal.jpg" alt="PayPal QR code" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                <span class="label">🌐 PayPal (International)</span>
-                <span class="note">Please include service name</span>
+                <img src="./qr_paypal.jpg" alt="PayPal QR" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="qr-placeholder" style="display:none;">PayPal</div>
+                <span class="label">🌐 PayPal</span>
+                <span class="note">International payments</span>
             </div>
-
         </div>
 
-        <p style="margin: 20px 0 8px 0;"><strong>China Payments (WeChat / Alipay):</strong></p>
-        <p style="font-size:0.9em; color:#555; margin-top:-5px;">For domestic clients, scan the QR codes below to pay (please note the project or service name).</p>
+        <p style="margin: 25px 0 8px 0;"><strong>Domestic (China):</strong></p>
+        <p style="font-size:0.9em; color:#555; margin-top:-5px;">For clients within China.</p>
 
-        <!-- QR code display area -->
         <div class="payment-methods">
-            <!-- WeChat Pay QR -->
             <div class="payment-item">
-                <!-- Replace src="..." with your own WeChat Pay QR code image path -->
-                <img src="./qr_wechat.png" alt="WeChat Pay QR code" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <img src="./qr_wechat.png" alt="WeChat Pay QR" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                 <div class="qr-placeholder" style="display:none;">WeChat Pay</div>
                 <span class="label">💚 WeChat Pay</span>
-                <span class="note">Please include service name</span>
+                <span class="note">Include service name</span>
             </div>
-
-            <!-- Alipay QR -->
             <div class="payment-item">
-                <!-- Replace src="..." with your own Alipay QR code image path -->
-                <img src="./qr_alipay.jpg" alt="Alipay QR code" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <img src="./qr_alipay.jpg" alt="Alipay QR" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                 <div class="qr-placeholder" style="display:none;">Alipay</div>
                 <span class="label">💙 Alipay</span>
-                <span class="note">Please include service name</span>
+                <span class="note">Include service name</span>
             </div>
-
         </div>
 
         <p style="font-size:0.85em; color:#888; margin-top:15px; text-align:center;">
-            <strong>Tip:</strong> Please confirm the amount and service details with me via email before payment to avoid any errors.
+            ⚠️ Please confirm amount &amp; service details via email before making payment.
         </p>
     </div>
 
-    <!-- ========== Footer ========== -->
+    <!-- ===== Footer ===== -->
     <div class="footer-note">
-        <p>© 1998-2026 Reed @Aqvdrt · Full-Stack Dev · Customer Support · Tutoring · Tour Guide · Based on real projects and skills</p>
+        <p>© 2026 Reed · Full-Stack Dev · Tech Consulting · Tutoring · Travel Guide</p>
     </div>
 
-    <!-- ============================================================ -->
-    <!-- JavaScript: real-time Beijing clock update -->
-    <!-- ============================================================ -->
     <script>
         function updateBeijingClock() {
             const now = new Date();
-            // Use toLocaleString to force Beijing time (UTC+8)
-            const timeStr = now.toLocaleString('zh-CN', {
+            const timeStr = now.toLocaleString('en-US', {
                 timeZone: 'Asia/Shanghai',
                 year: 'numeric',
                 month: '2-digit',
@@ -356,10 +412,7 @@
             });
             document.getElementById('beijingClock').textContent = timeStr;
         }
-
-        // Execute once immediately to avoid "Loading..."
         updateBeijingClock();
-        // Update every second (accurate to the second)
         setInterval(updateBeijingClock, 1000);
     </script>
 
